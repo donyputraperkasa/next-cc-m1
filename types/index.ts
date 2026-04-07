@@ -47,10 +47,17 @@ export interface Product {
 
 export interface ProductCardProps {
   product: Product
+  onClick: () => void
 }
 
 export interface ProductListProps {
   products: Product[]
+}
+
+export interface ProductModalProps {
+  product: Product | null
+  open: boolean
+  onClose: () => void
 }
 
 // ===========catalog part===========

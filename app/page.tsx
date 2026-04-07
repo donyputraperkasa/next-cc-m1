@@ -15,12 +15,9 @@ import Footer from '@/components/layout/Footer';
 export default function Home() {
   const catalog = data as CatalogData
   const {
-    category,
-    subcategory,
-    brand,
-    setCategory,
-    setSubcategory,
-    setBrand,
+    category, setCategory,
+    subcategory, setSubcategory,
+    brand, setBrand,
   } = useCatalogFilter()
 
   const {
@@ -36,9 +33,9 @@ export default function Home() {
   } = getBreadcrumbNames(catalog, category, subcategory, brand)
 
   return (
-    <>
+    <section className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-gray-100">
       <Header />
-      <main className="max-w-5xl mx-auto px-6 py-6 space-y-6">
+      <main className="flex-1 max-w-5xl mx-auto px-6 py-6 space-y-6">
         {/* Breadcrumb */}
         <Breadcrumb
           categoryName={categoryName}
@@ -46,12 +43,12 @@ export default function Home() {
           brandName={brandName}
         />
 
-        <h2 className="text-lg font-semibold text-gray-800">
-          Browse Products
+        <h2 className="text-xl font-semibold text-gray-800 tracking-tight">
+          Challange Your Products
         </h2>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-4 bg-white p-5 rounded-xl shadow-sm border">
+        <div className="flex flex-wrap gap-4 bg-white/90 backdrop-blur p-6 rounded-2xl shadow-md border border-gray-200">
           <FilterCategory
             categories={catalog.categories}
             value={category}
@@ -79,6 +76,6 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-    </>
+    </section>
   )
 }

@@ -1,6 +1,6 @@
 export default function Footer() {
     return (
-        <footer className="px-6 py-12 text-white border-t border-white/10">
+        <footer className="px-6 py-12 bg-gray-900 text-white border-t border-gray-800">
         <div className="max-w-5xl mx-auto text-center">
 
             <h3 className="text-xl font-semibold mb-4">

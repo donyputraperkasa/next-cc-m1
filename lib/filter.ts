@@ -14,9 +14,40 @@ export const getFilteredData = (
         (b) => b.subCategoryId === subcategory
     )
 
-    const filteredProducts = catalog.products.filter(
-        (p) => p.brandId === brand
-    )
+    let filteredProducts = catalog.products
+
+    // filter by category
+    if (category) {
+        const subIds = catalog.subCategories
+            .filter((s) => s.categoryId === category)
+            .map((s) => s.id)
+
+        const brandIds = catalog.brands
+            .filter((b) => subIds.includes(b.subCategoryId))
+            .map((b) => b.id)
+
+        filteredProducts = filteredProducts.filter((p) =>
+            brandIds.includes(p.brandId)
+        )
+    }
+
+    // filter by subcategory
+    if (subcategory) {
+        const brandIds = catalog.brands
+            .filter((b) => b.subCategoryId === subcategory)
+            .map((b) => b.id)
+
+        filteredProducts = filteredProducts.filter((p) =>
+            brandIds.includes(p.brandId)
+        )
+    }
+
+    // filter by brand
+    if (brand) {
+        filteredProducts = filteredProducts.filter(
+            (p) => p.brandId === brand
+        )
+    }
 
     return {
         filteredSubCategories,
